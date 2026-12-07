@@ -1,2 +1,42 @@
-# game-qa-portfolio
-Game QA &amp; Bug Hunting Portfolio
+markdown
+# Game QA & Bug Hunting Portfolio — JEDIKAI
+
+Independent Game Tester specializing in gameplay mechanics, edge-case breaking, compatibility testing on mid-range hardware, and technical bug documentation.
+
+---
+
+## Bug Reports
+
+### 1. [Blocker / Crash] CityZen Playtest — Silent Crash on Launch & Missing D3D11 Support
+* **Game:** CityZen Playtest (Steam)
+* **Engine:** Unreal Engine 5 (`NeonClient-Win64-Shipping.exe`)
+* **Severity:** Blocker (Game unplayable)
+* **Status:** Submitted via official developer support form
+* **Environment:** Lenovo Laptop, Windows 10/11, Integrated/Mid-range Laptop GPU
+
+**Summary:**  
+The Playtest build silently crashes ~2 seconds after clicking "Play" in Steam without displaying an error window. Attempting to force DirectX 11 via `-dx11` launch option triggers a fatal RHI error, confirming that DX11 support is disabled in the UE5 build settings and preventing launch on mid-range/older laptop GPUs.
+
+**Steps to Reproduce:**
+1. Install `CityZen Playtest` via Steam.
+2. Verify integrity of game files (all files valid).
+3. Click **Play** -> Status changes to *Running* for ~2 seconds and silently reverts to *Play*.
+4. Add `-dx11` to Steam Launch Options and click **Play** -> `LowLevelFatalError` window appears.
+
+**Expected Result:**  
+The game launches normally (or falls back to DirectX 11 / displays a clear GPU compatibility warning).
+
+**Actual Result:**  
+Silent crash on default launch; `LowLevelFatalError` when forcing D3D11.
+
+**Crash Log / Stack Trace:**
+```text
+LowLevelFatalError [File:D:\build\++UE5\Sync\Engine\Source\Runtime\RHI\Private\Windows\WindowsDynamicRHI.cpp] [Line: 1180] 
+Unable to launch with RHI 'D3D11' since the project is not configured to support it.
+
+0x00007ff79d29d4a2 NeonClient-Win64-Shipping.exe!UnknownFunction []
+0x00007ff79d2a0e42 NeonClient-Win64-Shipping.exe!UnknownFunction []
+0x00007ff79d29f76c NeonClient-Win64-Shipping.exe!UnknownFunction []
+```
+
+<img width="1920" height="1029" alt="Bag1" src="https://github.com/user-attachments/assets/c1726d0e-0182-4b77-a726-6ff1ad246135" />
