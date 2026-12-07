@@ -3,7 +3,13 @@
 Independent Game Tester specializing in gameplay mechanics, edge-case breaking, compatibility testing on mid-range hardware, and technical bug documentation.
 
 ---
-
+## Test Environment (Primary Setup)
+* **Device:** Lenovo Laptop
+* **OS:** Windows 10/11
+* **Processor (CPU):** Intel Core i3-1005G1 @ 1.20GHz
+* **Memory (RAM):** 8 GB DDR4 (3200 MT/s)
+* **Graphics (GPU):** Intel UHD Graphics
+* **Storage:** NVMe SSD 512 GB
 ## Bug Reports
 
 ### 1. [Blocker / Crash] CityZen Playtest — Silent Crash on Launch & Missing D3D11 Support
