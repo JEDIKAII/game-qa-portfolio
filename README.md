@@ -1,22 +1,25 @@
 # Game QA Portfolio — NullRecast
 
-I test PC games on a low-spec laptop with integrated graphics. I explore movement boundaries, investigate launch failures, and review Russian translations in context.
+I test PC games on a low-spec laptop with integrated graphics. I investigate launch failures, explore where players can get stuck, and check Russian translations in context.
 
-## Projects
+**[Browse all projects](https://github.com/NullRecast/game-qa-portfolio)** — Open any game folder to read its QA report.
 
-| Project | What I tested | Reports |
+## Selected work
+
+| Project | Finding | Evidence |
 | --- | --- | --- |
-| [Iron Nest Demo](iron-nest/README.md) | Player movement, collision, and Russian UI text | [20 video timestamps](iron-nest/gameplay.md) · [7 localization reports](iron-nest/localization.md) |
-| [CityZen Playtest](cityzen/README.md) | A launch failure that blocked access to the game on my laptop | [Reproduction steps and error log](cityzen/README.md#steps-to-reproduce) |
+| [Iron Nest Demo](iron-nest/README.md) | I could climb behind a row of pipes, but getting back required dropping to the floor below. | [Watch at 1:59](https://youtu.be/c04DSVrqO_Q?t=119s) · [20 timestamps](iron-nest/gameplay.md) |
+| Iron Nest Demo · Russian localization | The controls menu showed internal resource keys in place of two action labels. | [Screenshot](iron-nest/screenshots/ru-01-controls.webp) · [7 reports](iron-nest/localization.md) |
+| [CityZen Playtest](cityzen/README.md) | The game exited silently on launch. A separate DirectX 11 test produced an error message. | [Reproduction steps](cityzen/README.md#steps-to-reproduce) · [Error log and screenshot](cityzen/README.md#directx-11-evidence) |
 
-## Testing Skills
+## Testing skills
 
-- **Exploratory and edge case testing** — Check where players can walk or climb and whether they can get back out.
-- **Compatibility testing** — Compare launch options on the same hardware and record how each attempt ends.
-- **Russian localization QA** — Identify untranslated text, exposed resource keys, and typos. Suggest corrections alongside screenshots.
-- **Bug reporting** — Document player impact, reproduction steps, and evidence for retesting.
+- **Exploratory and edge case testing** — Check movement boundaries and try to leave each reachable area by the same route.
+- **Compatibility testing** — Compare launch settings on the same hardware and record what changes.
+- **Russian localization QA** — Review text in context and pair each suggested correction with a screenshot.
+- **Bug reporting** — Document player impact, reproduction steps, and what to check after a fix.
 
-## Test Environment
+## Test environment
 
 | Component | Primary setup |
 | --- | --- |
@@ -26,9 +29,3 @@ I test PC games on a low-spec laptop with integrated graphics. I explore movemen
 | GPU | Intel UHD Graphics (integrated) |
 | RAM | 8 GB DDR4 (3200 MT/s) |
 | Storage | 512 GB NVMe SSD |
-
-## Evidence
-
-- **Iron Nest gameplay** — [Watch the full recording (3:41)](https://youtu.be/c04DSVrqO_Q) or [jump to the blocked return route (1:59)](https://youtu.be/c04DSVrqO_Q?t=119s).
-- **Iron Nest localization** — [See the internal keys shown in the Russian controls menu](iron-nest/screenshots/ru-01-controls.webp).
-- **CityZen launch** — [View the error message and screenshot from the DirectX 11 test](cityzen/README.md#directx-11-evidence).
