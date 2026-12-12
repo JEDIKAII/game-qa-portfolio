@@ -1,4 +1,4 @@
-# Game QA & Bug Hunting Portfolio — JEDIKAI
+# Game QA & Bug Hunting Portfolio — NullRecast
 
 Independent Game Tester specializing in gameplay mechanics, edge-case breaking, compatibility testing on mid-range hardware, and technical bug documentation.
 
